@@ -17,7 +17,8 @@ function App() {
     setSummary("");
 
     try {
-      const response = await fetch("https://ai-text-summarizer-9786.onrender.com/", {
+      // ✅ FIX: Appended the correct endpoint '/summarize' to the base URL
+      const response = await fetch("https://ai-text-summarizer-9786.onrender.com/summarize", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text }),
@@ -26,12 +27,14 @@ function App() {
       const data = await response.json();
 
       if (data.error) {
+        // If the backend returns an error (e.g., "Missing API Key")
         setError(data.error);
       } else {
         setSummary(data.summary);
       }
     } catch (err) {
-      setError("Failed to connect to backend. Check if FastAPI is running.");
+      // Catch network-level errors (e.g., DNS failure, server unreachable)
+      setError("Failed to connect to backend. Check if the service is running and the URL is correct.");
     } finally {
       setLoading(false);
     }
