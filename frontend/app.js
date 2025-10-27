@@ -17,7 +17,7 @@ function App() {
     setSummary("");
 
     try {
-      const response = await fetch("http://localhost:8000/summarize", {
+      const response = await fetch("https://ai-text-summarizer-9786.onrender.com/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text }),
